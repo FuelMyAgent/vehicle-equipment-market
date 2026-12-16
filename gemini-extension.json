@@ -1,0 +1,15 @@
+{
+  "name": "vehicle-equipment-market",
+  "version": "1.0.0",
+  "description": "Research used-car, auction and heavy-equipment prices from your AI agent: used and new car listings from CARFAX, CarMax and Cars For Sale (US), AutoScout24 (Europe), Trade Me (New Zealand) and YallaMotor (Gulf and Egypt); fair-price checks against comparable listings with median, middle half and sample size; Cars & Bids results, live Bring a Trailer auctions and Copart salvage lots; EV range, charging and list prices from EV Database; heavy equipment and machinery from Rock & Dirt, Machinery Trader, MachineryZone, Machineseeker, IronPlanet and AuctionTime, with Caterpillar specs; Pick-n-Pull junkyard inventory from Row52; and saved watches for new listings and price changes. Every price shows when it was fetched and that it is a listing snapshot, not an offer or a valuation; the plugin finds and compares only and never bids, buys, contacts sellers or enters personal details. Pay per result on your Apify account.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "vehicle-market-data": {
+      "url": "https://mcp.apify.com/?tools=muhammadafzal/carfax-used-cars-scraper,muhammadafzal/carmax-scraper,muhammadafzal/cars-for-sale-scraper,muhammadafzal/autoscout24-scraper,muhammadafzal/trade-me-motors-scraper,muhammadafzal/yallamotor-gcc-car-scraper,muhammadafzal/cars-and-bids-scraper,muhammadafzal/bring-a-trailer-auctions-scraper,muhammadafzal/copart-public-search-scraper,muhammadafzal/ev-database-scraper,muhammadafzal/row52-scraper,muhammadafzal/rock-and-dirt-scraper,muhammadafzal/machinery-trader-scraper,muhammadafzal/machineryzone-scraper,muhammadafzal/machineseeker-scraper,muhammadafzal/iron-planet-scraper,muhammadafzal/auctiontime-scraper,muhammadafzal/caterpillar-catalog-scraper",
+      "type": "http",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "fuelmyagent-vehicles",
+  "owner": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
+  },
+  "description": "FuelMyAgent plugins for Claude: vehicle and equipment market.",
+  "plugins": [
+    {
+      "name": "vehicle-equipment-market",
+      "source": "./",
+      "description": "Vehicle & Equipment Market: search used car listings in the US, Europe, New Zealand and the Gulf, check a fair price against comparable listings, look up Cars & Bids, Bring a Trailer and Copart auctions, compare EV specs, price heavy equipment and find junkyard cars inside Claude. Finds and compares only; never bids or buys. Pay per result on Apify.",
+      "category": "productivity",
+      "tags": [
+        "used cars",
+        "car prices",
+        "fair price",
+        "car auctions",
+        "copart",
+        "ev specs",
+        "heavy equipment",
+        "machinery",
+        "junkyard",
+        "price comparison"
+      ]
+    }
+  ]
+}

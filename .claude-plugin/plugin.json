@@ -1,0 +1,40 @@
+{
+  "name": "vehicle-equipment-market",
+  "displayName": "Vehicle & Equipment Market: Used Cars, Auctions & Equipment Prices",
+  "version": "1.0.0",
+  "description": "Research used-car, auction and heavy-equipment prices in Claude: used and new car listings from CARFAX, CarMax and Cars For Sale (US), AutoScout24 (Europe), Trade Me (New Zealand) and YallaMotor (Gulf and Egypt); fair-price checks against comparable listings with median, middle half and sample size; Cars & Bids results, live Bring a Trailer auctions and Copart salvage lots; EV range, charging and list prices from EV Database; heavy equipment and machinery from Rock & Dirt, Machinery Trader, MachineryZone, Machineseeker, IronPlanet and AuctionTime, with Caterpillar specs; Pick-n-Pull junkyard inventory from Row52; and saved watches for new listings and price changes. Every price shows when it was fetched and that it is a listing snapshot, not an offer or a valuation; the plugin finds and compares only and never bids, buys, contacts sellers or enters personal details. Pay per result on your Apify account.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/vehicle-equipment-market#readme",
+  "repository": "https://github.com/FuelMyAgent/vehicle-equipment-market",
+  "license": "MIT",
+  "keywords": [
+    "used cars",
+    "car prices",
+    "car listings",
+    "fair price",
+    "car auctions",
+    "cars and bids",
+    "bring a trailer",
+    "copart",
+    "carfax",
+    "carmax",
+    "autoscout24",
+    "trade me",
+    "ev specs",
+    "electric vehicles",
+    "heavy equipment",
+    "machinery",
+    "equipment auctions",
+    "junkyard",
+    "price comparison",
+    "apify"
+  ],
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://github.com/FuelMyAgent/vehicle-equipment-market#readme",
+  "supportUrl": "https://github.com/FuelMyAgent/vehicle-equipment-market/issues",
+  "privacyPolicyUrl": "https://github.com/FuelMyAgent/vehicle-equipment-market#data-and-privacy"
+}

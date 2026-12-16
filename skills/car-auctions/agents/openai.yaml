@@ -1,0 +1,14 @@
+# Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
+interface:
+  display_name: "Car Auctions"
+  short_description: "Look up Cars & Bids, Bring a Trailer and Copart auctions"
+  brand_color: "#27313B"
+  default_prompt: "Use $car-auctions to show recent Cars & Bids results for the BMW M3."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "vehicle-market-data"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
+      transport: "streamable_http"
+      url: "https://mcp.apify.com/?tools=muhammadafzal/carfax-used-cars-scraper,muhammadafzal/carmax-scraper,muhammadafzal/cars-for-sale-scraper,muhammadafzal/autoscout24-scraper,muhammadafzal/trade-me-motors-scraper,muhammadafzal/yallamotor-gcc-car-scraper,muhammadafzal/cars-and-bids-scraper,muhammadafzal/bring-a-trailer-auctions-scraper,muhammadafzal/copart-public-search-scraper,muhammadafzal/ev-database-scraper,muhammadafzal/row52-scraper,muhammadafzal/rock-and-dirt-scraper,muhammadafzal/machinery-trader-scraper,muhammadafzal/machineryzone-scraper,muhammadafzal/machineseeker-scraper,muhammadafzal/iron-planet-scraper,muhammadafzal/auctiontime-scraper,muhammadafzal/caterpillar-catalog-scraper"
