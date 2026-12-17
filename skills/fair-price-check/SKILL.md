@@ -19,7 +19,7 @@ Read before the first call in a conversation: `references/price-method.md` (comp
 
 2. **Plan the sample** with `references/price-method.md` and the routing file. Plugin defaults:
    - **US car**: CARFAX 40 listings near the user's ZIP code (`maxPages: 2`) plus CarMax 20; for an enthusiast or collector car, also 20 Cars & Bids auctions of the model.
-   - **European car**: AutoScout24 50 listings on the country's domain with `fregfrom`/`fregto` around the year and `kmfrom`/`kmto` around the mileage, sent as three URLs (`page=1`, `2`, `3`) in one run with `maxListings: 50` and `scrapeDetailPages: true`; if fewer than 50 come back, say so.
+   - **European car**: AutoScout24 50 listings on autoscout24.com with the country's `cy=` code, `fregfrom`/`fregto` around the year and `kmfrom`/`kmto` around the mileage, sent as three URLs (`page=1`, `2`, `3`) in one run with `maxListings: 50` and `scrapeDetailPages: true`; if fewer than 50 come back, say so.
    - **New Zealand**: Trade Me 50 with `make`, `model`, `minYear`, `maxYear`, `listedAs: classifieds`, `condition: used`, `sortOrder: default`.
    - **Gulf or Egypt**: YallaMotor 50 (`maxPages: 3`) for the make and model in the user's city or country.
    - **Equipment in the US**: Rock & Dirt 40 (`maxPages: 3`) from a category or filtered URL; add Machinery Trader 20 as a second source when the user wants more rows. **Europe**: MachineryZone 20 from a category or model URL. **Industrial machinery**: Machineseeker 50 by model keyword (`maxPages: 2`).

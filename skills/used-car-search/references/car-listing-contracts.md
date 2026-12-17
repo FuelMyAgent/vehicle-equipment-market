@@ -75,7 +75,7 @@ AutoScout24 listings by search URL, on the European AutoScout24 domains. The REA
 Input:
 
 ```json
-{ "searchUrls": ["https://www.autoscout24.de/lst/volkswagen/golf?fregfrom=2020&priceto=25000&kmto=100000"], "maxListings": 20, "scrapeDetailPages": true }
+{ "searchUrls": ["https://www.autoscout24.com/lst/volkswagen/golf?cy=D&fregfrom=2020&priceto=25000&kmto=100000"], "maxListings": 20, "scrapeDetailPages": true }
 ```
 
 | Field | Notes |
@@ -85,10 +85,10 @@ Input:
 | `scrapeDetailPages` | Actor default `true`: opens each listing for equipment, full description, all photos and exact location (the Actor's description also names VIN and seller contact, which the dataset schema does not list; never show any contact field). `false` returns only search-result data (price, title, year, mileage, location) and does not promise `sellerType`. This plugin's choice: `true` (same price per row), so dealer and private sellers can be told apart. |
 | `maxRequestRetries` | 0 to 10, Actor default 3; leave it out. |
 
-Search URL forms. The path and parameters below were checked on the AutoScout24 site itself with read-only requests on 2026-12-17 (the server applied each one and the result count changed); they were not run through the Actor.
+Search URL forms. The path and parameters below were checked on the AutoScout24 site itself with read-only requests on 2026-12-17 (the server applied each one and the result count changed). **Use autoscout24.com with `cy=` for every country**: it is the form in the Actor's own README, and the site check confirmed it. In the plugin's live test on 2026-12-17, a search on autoscout24.de (`/lst/volkswagen/golf?fregfrom=2020&priceto=25000&kmto=100000`) returned no listings from the Actor ("No listings found on page 1"), although the same search shows thousands on the site; the .com form has not yet been confirmed in a run either, so if a search returns nothing, say so and offer the AutoScout24 link for the user to open.
 
-- Path: `https://www.autoscout24.<domain>/lst/<make>/<model>`, lowercase with hyphens (for example `/lst/volkswagen/golf`, `/lst/bmw/3-series` as in the Actor's own default). On autoscout24.be the path needs a language prefix: `/fr/lst/...` or `/nl/lst/...` (the bare `/lst/` gives a 404 there).
-- Country: each national domain searches its own country (.de Germany, .it Italy, .fr France, .nl Netherlands, .at Austria, .es Spain, .be Belgium). autoscout24.com and .pl search eight countries at once (`cy=D,A,B,E,F,I,L,NL`); add `cy=D` (Germany), `A` (Austria), `B` (Belgium), `E` (Spain), `F` (France), `I` (Italy), `L` (Luxembourg) or `NL` to keep one country. Never mix countries in one price check.
+- Path: `https://www.autoscout24.com/lst/<make>/<model>`, lowercase with hyphens (for example `/lst/volkswagen/golf`, `/lst/bmw/3-series` as in the Actor's own default). If the user pastes a national-domain URL, it may return nothing (see above); on autoscout24.be the path also needs a language prefix (`/fr/lst/...` or `/nl/lst/...`).
+- Country: autoscout24.com searches eight countries at once (`cy=D,A,B,E,F,I,L,NL`); always add one code to keep one country: `cy=D` (Germany), `A` (Austria), `B` (Belgium), `E` (Spain), `F` (France), `I` (Italy), `L` (Luxembourg) or `NL` (Netherlands). Never mix countries in one price check. (The national domains .de, .it, .fr, .nl, .at, .es and .be each search their own country, and .pl searches the same eight as .com.)
 - `fregfrom`, `fregto`: first registration year from and to.
 - `pricefrom`, `priceto`: price in EUR.
 - `kmfrom`, `kmto`: mileage in km.

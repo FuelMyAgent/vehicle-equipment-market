@@ -89,7 +89,7 @@ Input:
 | `includeDetails` | Actor default `true` (manufacturer, model, year, specifications, description). Same price either way. Keep it. |
 | `maxConcurrency` | leave it out. |
 
-Output fields: `listingId`, `url`, `title`, `machineType`, `manufacturer`, `model` (as entered by the seller), `price`, `currency`, `priceText`, `listingType` (`Listing` or `Auction`), `condition`, `year`, `location`, `country`, `description`, `specifications`, `imageUrls`, `sourcePageUrl`, `scrapedAt` (zone not documented). No hours, serial number or seller fields. Auction rows show an auction price, not an asking price: keep them apart. The README was last verified on 2026-10-27, like IronPlanet's and AuctionTime's; the other equipment READMEs on 2026-12-11.
+Output fields: `listingId`, `url`, `title`, `machineType`, `manufacturer`, `model` (as entered by the seller), `price`, `currency`, `priceText` (all three null when the listing shows no price, as in the live test: say "no price shown"), `listingType` (`Listing` or `Auction`), `condition`, `year`, `location`, `country`, `description`, `specifications`, `imageUrls`, `sourcePageUrl`, `scrapedAt` (zone not documented). No hours, serial number or seller fields. Auction rows show an auction price, not an asking price: keep them apart. The README was last verified on 2026-10-27, like IronPlanet's and AuctionTime's; the other equipment READMEs on 2026-12-11.
 
 ## `iron-planet-scraper` (IronPlanet auctions)
 
@@ -109,7 +109,7 @@ Input:
 
 URL forms seen on the site on 2026-12-17 (as links on the auction page, not run through the Actor): the auction search `https://www.ironplanet.com/jsp/s/auction.ips?fp=D&l2=USA&msg=0&sm=0&sort=ad%20asc` (the Actor's default; `l2` is the country), with `c=<category ID>` (for example `3` excavators, `4` wheel loaders, `1` crawler dozers, `29` skid steer loaders, `2269` compact track loaders, `1864` telehandlers, `4006` articulated dump trucks, `1924` agricultural tractors), `m=<manufacturer>` and `yr=<year from>`. There is no keyword parameter in a URL (IronPlanet's keyword search is a form). The check was redirected to ironplanet.com.au by location; whether the Actor's runs are redirected the same way is not documented.
 
-Output fields: `listingId`, `listingUrl`, `title`, `category`, `auctionDate` (text as shown), `price` and `priceDisplay` (the price displayed when the page was read; the currency is only in `priceDisplay`), `year`, `make`, `model` (usually null on search pages: use `title`), `seller` (usually null; content not documented: never show it), `hours`, `location`, `imageUrls`, `sourceUrl`, `scrapedAt` (UTC). No VIN, serial number, structured end time or currency field.
+Output fields: `listingId`, `listingUrl`, `title`, `category`, `auctionDate` (text as shown, for example `Sealed Auction`), `price` and `priceDisplay` (the price displayed when the page was read; the currency is only in `priceDisplay`; before bidding opens `price` is null and `priceDisplay` reads for example `Coming Soon`: say "no price shown yet"), `year`, `make`, `model` (usually null on search pages: use `title`), `seller` (usually null; content not documented: never show it), `hours`, `location`, `imageUrls`, `sourceUrl`, `scrapedAt` (UTC). No VIN, serial number, structured end time or currency field.
 
 ## `auctiontime-scraper` (AuctionTime auctions)
 
@@ -128,7 +128,7 @@ Input:
 | `enrichDetails` | Actor default `true`: opens each listing for the current bid, sale end, specifications and seller contact data. Keep it (bid and sale end come from it), and never show the seller fields. |
 | `maxDetailPages` | 0 to 500, Actor default 10. Rows past this number have no bid or sale end; send the same number as `maxItems`. |
 
-Output fields: `listingId`, `listingUrl`, `title`, `category`, `auctionDate` (sale end; format not documented), `price` (the current bid), `priceDisplay`, `year`, `make` and `model` (always null: use `title`), `hours`, `location`, `seller` (content not documented: never show it), `imageUrls`, `sourceUrl`, `scrapedAt` (format not documented). Key-value record `SUMMARY` with warnings.
+Output fields: `listingId`, `listingUrl`, `title`, `category`, `auctionDate` (sale end; format not documented), `price` (the current bid), `priceDisplay`, `year`, `make` and `model` (always null: use `title`), `hours`, `location` (as printed, for example `-Pipestone, Minnesota 56164` in the live test: show the city and state only), `seller` (content not documented: never show it), `imageUrls`, `sourceUrl`, `scrapedAt` (format not documented). In the live test `priceDisplay` read `Current Bid: USD $100.00`. Key-value record `SUMMARY` with warnings.
 
 Notes: the start fee is about USD 0.087 a run, so one-row runs cost about USD 0.14. One failed and one timed-out public run in the 30 days to 2026-12-17.
 

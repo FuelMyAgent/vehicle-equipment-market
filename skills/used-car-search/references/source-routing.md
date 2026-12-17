@@ -7,7 +7,7 @@ Which Actor covers which place and need. Paths in this file are relative to the 
 | Place | Main source | Second source | How the search is given | Price and distance |
 |---|---|---|---|---|
 | United States | CARFAX (`carfax-used-cars-scraper`) | CarMax (`carmax-scraper`) for CarMax stores; Cars For Sale (`cars-for-sale-scraper`) only with a CarsForSale.com URL the user gives | CARFAX: 5-digit ZIP code plus make and model; CarMax: a `/cars/<make>/<model>` URL | USD, miles |
-| European countries with an AutoScout24 site | AutoScout24 (`autoscout24-scraper`) | none | an AutoScout24 search URL on the country's domain (see the contract) | listing currency (`currency`), kilometers |
+| European countries with an AutoScout24 site | AutoScout24 (`autoscout24-scraper`) | none | an autoscout24.com search URL with the country's `cy=` code (see the contract) | listing currency (`currency`), kilometers |
 | New Zealand | Trade Me Motors (`trade-me-motors-scraper`) | none | free text, make, model, year, price, odometer, body, fuel, seller type, listing format | NZD, kilometers |
 | UAE, Saudi Arabia, Qatar, Kuwait, Oman, Bahrain, Egypt | YallaMotor (`yallamotor-gcc-car-scraper`) | none | a YallaMotor URL on the country's subdomain, with city, make and model in the path | local currency (`currency`), kilometers |
 

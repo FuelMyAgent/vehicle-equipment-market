@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1 (2026-12-17)
+
+- Live test: each of the 18 Actors was run once with this plugin's documented input, capped at one row. The fixes below come from what the runs returned.
+- Cars & Bids searches now use the keyword form `https://carsandbids.com/search?q=<make> <model>`. The Actor rejected the make-and-model path `/search/porsche/911` ("model slug does not exist"); the keyword form returned a matching auction.
+- AutoScout24 searches now use autoscout24.com with a `cy=` country code, the form in the Actor's README. A search on autoscout24.de returned no listings from the Actor. The .com form is not yet confirmed in a run.
+- Bring a Trailer finished listings marked `ended` (neither `sold` nor `unsold`) are labelled "final bid (sale not confirmed)".
+- Copart keyword searches can return other models, so rows whose make and model do not match are dropped; a `currentBid` of 0 reads "no bid yet".
+- Machineseeker rows without a price and IronPlanet lots before bidding opens ("Coming Soon") read "no price shown". AuctionTime locations show city and state only.
+
 ## 1.0.0 (2026-12-17)
 
 - First release under FuelMyAgent, wrapping 18 Apify Actors through Apify's hosted MCP server (`vehicle-market-data`).
