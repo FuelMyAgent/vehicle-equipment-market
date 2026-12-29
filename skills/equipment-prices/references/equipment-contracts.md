@@ -68,7 +68,7 @@ Input:
 
 Output fields: `listingId`, `title`, `listingUrl`, `condition` (`new` or `used`, inferred), `category`, `make`, `model`, `year`, `hours`, `weightTonnes`, `price` (null for "price on request"), `priceCurrency` (ISO code), `priceText` (as printed; **can be in another currency than `price`**), `adType` (`sale`, `auction`, `rental` or `wanted`), `availability`, `location`, `country`, `region`, `latitude`, `longitude` (approximate, usually null), `sellerName`, `sellerType`, `businessLicenseNumber`, `sellerProfileUrl`, `description` (in the seller's language), `imageUrls`, `sourceSearchUrl`, `scrapedAt` (UTC). No serial number and no phone numbers (the Actor never opens contact forms or reveals hidden numbers).
 
-Notes: the default memory is 2 GB, so each run pays two start events (USD 0.10 in all); put several URLs in one run. Keep only `adType` `sale` for asking prices. Show `sellerName` only when the row has `sellerProfileUrl` or `businessLicenseNumber` (a professional seller).
+Notes: each run pays a start fee of USD 0.05; put several URLs in one run. Keep only `adType` `sale` for asking prices. Show `sellerName` only when the row has `sellerProfileUrl` or `businessLicenseNumber` (a professional seller).
 
 ## `machineseeker-scraper` (Machineseeker, industrial machinery)
 

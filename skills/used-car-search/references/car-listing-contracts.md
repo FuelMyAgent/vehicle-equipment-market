@@ -102,7 +102,7 @@ Other filters (body type, transmission, condition) are chosen on the AutoScout24
 
 Output fields: `listingId`, `title`, `make`, `model`, `price`, `currency` (EUR, GBP, CHF, USD or the site's value), `mileageKm`, `firstRegistration` (text: documented as `YYYY-MM` or `YYYY`, while the README example shows `03/2022`; a registration date, not the model year), `powerKw`, `powerHp`, `fuelType`, `transmission`, `bodyType`, `engineSizeCc`, `doors`, `seats`, `color`, `co2Emissions`, `fuelConsumptionCombined`, `previousOwners`, `equipment`, `description`, `location`, `sellerType` (Dealer, Private or the site's value), `dealerName`, `imageUrls`, `listingUrl`, `scrapedAt` (zone not stated), `searchQuery`. There is no VIN field and no trim field (trim is inside `title` or `model`). No key-value summary record is documented.
 
-The default memory is 4 GB, so each run pays four start events; put several search URLs (or pages of one search) into one run rather than several runs.
+Each run pays one start fee (about USD 0.019); put several search URLs (or pages of one search) into one run rather than several runs.
 
 ## `trade-me-motors-scraper` (Trade Me Motors, New Zealand)
 

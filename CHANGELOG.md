@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (2026-12-29)
+
+- AutoScout24: the start fee fell from about USD 0.074 to USD 0.019 per run. 20 listings now cost about USD 0.06 instead of USD 0.11, and a price check with 50 listings about USD 0.12 instead of USD 0.17.
+- MachineryZone: the start fee fell from USD 0.10 to USD 0.05 per run. 20 listings now cost about USD 0.25 instead of USD 0.30.
+- Both Actors need less memory since 2026-12-28, and Apify counts the start fee per GB of memory. The price table, the estimates and the cost advice use the new fees.
+- Every other price was read again on Apify on 2026-12-29 and has not changed.
+
 ## 1.0.2 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install vehicle-equipment-market --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `vehicle-equipment-market@fuelmyagent-vehicles` keeps working and updating. To switch, first run `claude plugin marketplace remove fuelmyagent-vehicles`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.
